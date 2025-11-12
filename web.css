@@ -1,0 +1,65 @@
+
+body{
+  background-color: rgb(184, 157, 157);
+}
+
+.welcomeTab{
+  position: absolute;
+  top: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(255, 255, 255, 0.178);
+  height: 340px;
+  width: 300px;
+  border-style: solid;
+  border-radius: 10%;
+  border-color: rgba(255, 255, 255, 0.267);
+  border-width: 1px;
+  box-shadow: 0px 4px 9px rgb(255, 54, 87);
+}
+.welcomeButton{
+  background-color: rgba(255, 207, 255, 0.493);
+  font-size: 20px;
+  top: 50px;
+  transform:translateX(21px);
+  position: relative;
+  padding: 10px;
+  align-self: center;
+  font-weight: bold;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 12px;
+  border-color: rgba(255, 156, 217, 0.281);
+  transition: all 0.5s ease-in-out;
+}
+
+.welcomeButton:hover{
+  transform: translateY(-4px) translateX(21px);
+  box-shadow: 2px 2px 8px rgba(255, 0, 43, 0.404);
+}
+.heart-left{
+  position: relative;
+  left: 30px;
+  top: 80px;
+ height: 200px;
+ animation: heartAnim 1s infinite ease-in-out alternate;
+ animation-delay: 0.5s;
+}
+.heart-right{
+  position: relative;
+  left: 25px;
+  top: 80px;
+  height: 200px;
+  animation: heartAnim 1s infinite ease-in-out alternate;
+}
+
+@keyframes heartAnim{
+  100%{
+transform: translateY(9px);
+
+  }
+}
+
+
+
+

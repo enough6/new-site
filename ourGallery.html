@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>our Gallery</title>
+  <style>
+    body {
+      background-color: rgb(185, 165, 165);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .button2 {
+      margin-top: 200px;
+      background-color: rgb(255, 255, 255);
+      border-radius: 15px;
+      border-style: solid;
+      border-color: red;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .button2:hover {
+      background-color: rgba(255, 255, 255, 0.7);
+      transform: translateY(-2px);
+    }
+
+    .content {
+      opacity: 0;
+      transition: opacity 1s ease;
+      text-align: center;
+      margin-top: 20px;
+      width: 100%;
+      position: relative;
+    }
+
+    .content.show {
+      opacity: 1;
+    }
+
+    .text {
+      font-size: 26px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 0 8px rgb(255, 0, 64);
+      margin-bottom: 40px;
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .photo-container {
+      position: relative;
+      width: 100vw;
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .photo-strip {
+      display: flex;
+      width: max-content;
+      gap: 20px;
+      animation: scrollLoop 20s linear infinite;
+    }
+
+    .photo-strip img {
+      width: 400px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    @keyframes scrollLoop {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    
+  </style>
+</head>
+<body>
+
+  <button class="button2" onclick="toggleContent()">теперь сюда!</button>
+
+  <div id="content" class="content">
+    <div class="text">прости меня прошу я тебя безумно сильно обюьлю ты самая лучшая пожалуйста не злись.. ❤️</div>
+    <div class="photo-container">
+      <div class="photo-strip" id="photo-strip">
+        <img src="nessamikasa.jpg" alt="" class="mikasa">
+        <img src="maiakl.jpg" alt="">
+        <img src="vanesooo.jpg" alt="">
+        <img src="kayyt.jpg" alt="">
+        <img src="image.png" alt="">
+        <img src="ыыы.jpg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const strip = document.getElementById('photo-strip');
+    const photos = Array.from(strip.children);
+
+    
+    photos.forEach(img => {
+      const clone = img.cloneNode(true);
+      strip.appendChild(clone);
+    });
+
+    let visible = false;
+    function toggleContent() {
+      const content = document.getElementById('content');
+      visible = !visible;
+      if (visible) {
+        content.classList.add('show');
+      } else {
+        content.classList.remove('show');
+      }
+    }
+  </script>
+
+</body>
+</html>
